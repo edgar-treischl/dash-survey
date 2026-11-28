@@ -3,29 +3,24 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background: #f8f9fa;
+  background: #f5f7fa;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
 /* Header */
 .survey-header {
   padding: 32px 20px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.98);
   border-bottom: 1px solid #e9ecef;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .survey-header h1 {
-  margin: 0 0 8px;
-  font-size: 1.75rem;
-  font-weight: 600;
-  color: #212529;
-}
-
-.survey-header p {
   margin: 0;
-  font-size: 0.95rem;
-  color: #6c757d;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #212529;
+  letter-spacing: -0.5px;
 }
 
 /* Survey Container */
@@ -36,42 +31,113 @@
   padding: 20px;
   overflow: auto;
   gap: 16px;
+  position: relative;
 }
 
-/* Survey Info */
-.survey-info {
-  background: #ffffff;
-  padding: 14px 16px;
-  border-radius: 6px;
-  border: 1px solid #dee2e6;
-  font-size: 0.9rem;
-  color: #495057;
+/* Welcome Screen */
+.survey-welcome {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-in;
 }
 
-.survey-info p {
-  margin: 0;
-  word-break: break-word;
+.welcome-content {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  padding: 48px 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
 }
 
-.survey-info code {
-  background: #f8f9fa;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-family: 'Monaco', 'Courier New', monospace;
-  font-size: 0.85rem;
-  color: #495057;
+.welcome-content h2 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.welcome-content p {
+  margin: 0 0 28px;
+  font-size: 0.95rem;
+  color: #6c757d;
+  line-height: 1.5;
+}
+
+/* Load Button */
+.load-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  min-width: 150px;
+  justify-content: center;
+}
+
+.load-button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.load-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.load-button:disabled {
+  opacity: 0.9;
+  cursor: not-allowed;
+}
+
+/* Spinner Animation */
+.spinner {
   display: inline-block;
-  max-width: 100%;
-  overflow-wrap: break-word;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* iframe Styling */
 .survey-iframe {
   flex: 1;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
+  border: none;
+  border-radius: 8px;
   background: white;
   min-height: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Responsive Design */
@@ -84,16 +150,22 @@
     font-size: 1.3rem;
   }
 
-  .survey-header p {
-    font-size: 0.9rem;
-  }
-
   .survey-container {
     padding: 12px;
   }
 
-  .survey-info {
-    padding: 12px 14px;
-    font-size: 0.85rem;
+  .welcome-content {
+    padding: 32px 24px;
+    max-width: 100%;
+  }
+
+  .welcome-content h2 {
+    font-size: 1.25rem;
+  }
+
+  .load-button {
+    padding: 10px 24px;
+    font-size: 0.9rem;
   }
 }
+
