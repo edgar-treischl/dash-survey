@@ -1,0 +1,99 @@
+/* Survey App Container */
+.survey-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Header */
+.survey-header {
+  padding: 32px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e9ecef;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.survey-header h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+.survey-header p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+/* Survey Container */
+.survey-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: auto;
+  gap: 16px;
+}
+
+/* Survey Info */
+.survey-info {
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.survey-info p {
+  margin: 0;
+  word-break: break-word;
+}
+
+.survey-info code {
+  background: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: #495057;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* iframe Styling */
+.survey-iframe {
+  flex: 1;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: white;
+  min-height: 400px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .survey-header {
+    padding: 20px 16px;
+  }
+
+  .survey-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .survey-header p {
+    font-size: 0.9rem;
+  }
+
+  .survey-container {
+    padding: 12px;
+  }
+
+  .survey-info {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+}
